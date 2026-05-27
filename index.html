@@ -12,95 +12,39 @@
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-
-  <style>
-
-   ALL CSS HERE
-     
-  </style>
 </head>
-<div class="chatbot">
+<body>
 
-  <button class="chatbot-btn" onclick="toggleChat()">
-    🤖
-  </button>
+  <!-- CHATBOT -->
+  <div class="chatbot">
 
-  <div class="chat-box" id="chat-box">
-
-    <h3>AI Assistant</h3>
-
-    <div id="chat-messages">
-      <p><strong>Bot:</strong> Ask me about AI!</p>
-    </div>
-
-    <input
-      type="text"
-      id="user-input"
-      placeholder="Ask something..."
-    >
-
-    <button onclick="sendMessage()">
-      Send
+    <button class="chatbot-btn" onclick="toggleChat()">
+      🤖
     </button>
+
+    <div class="chat-box" id="chat-box">
+
+      <h3>AI Assistant</h3>
+
+      <div id="chat-messages">
+        <p><strong>Bot:</strong> Ask me about AI!</p>
+      </div>
+
+      <input
+        type="text"
+        id="user-input"
+        placeholder="Ask something..."
+      >
+
+      <button onclick="sendMessage()">
+        Send
+      </button>
+
+    </div>
 
   </div>
 
-</div>
-<script>
-  function toggleChat(){
-
-  const chatBox = document.getElementById('chat-box');
-
-  if(chatBox.style.display === 'block'){
-    chatBox.style.display = 'none';
-  }else{
-    chatBox.style.display = 'block';
-  }
-
-}
-
-function sendMessage(){
-
-  const input = document.getElementById('user-input');
-  const messages = document.getElementById('chat-messages');
-
-  const userText = input.value;
-
-  if(userText.trim() === '') return;
-
-  messages.innerHTML += `
-    <p><strong>You:</strong> ${userText}</p>
-  `;
-
-  let botReply = 'I am still learning about AI.';
-
-  if(userText.toLowerCase().includes('machine learning')){
-    botReply = 'Machine Learning allows systems to learn from data.';
-  }
-
-  if(userText.toLowerCase().includes('deep learning')){
-    botReply = 'Deep Learning uses neural networks with many layers.';
-  }
-
-  if(userText.toLowerCase().includes('ai')){
-    botReply = 'Artificial Intelligence simulates human intelligence.';
-  }
-
-  messages.innerHTML += `
-    <p><strong>Bot:</strong> ${botReply}</p>
-  `;
-
-  input.value = '';
-
-  messages.scrollTop = messages.scrollHeight;
-
-}
-</script>
-<body>
-
-
   <!-- SIDEBAR -->
-
   <aside class="sidebar">
 
     <div class="logo">
@@ -143,11 +87,9 @@ function sendMessage(){
   </aside>
 
   <!-- MAIN -->
-
   <main class="main">
 
     <!-- HERO -->
-
     <section class="hero">
 
       <div class="hero-content">
@@ -171,7 +113,6 @@ function sendMessage(){
     </section>
 
     <!-- OVERVIEW -->
-
     <section id="overview">
 
       <div class="section-title">
@@ -219,7 +160,6 @@ function sendMessage(){
     </section>
 
     <!-- MACHINE LEARNING -->
-
     <section id="machine-learning">
 
       <div class="section-title">
@@ -258,7 +198,6 @@ function sendMessage(){
     </section>
 
     <!-- DEEP LEARNING -->
-
     <section id="deep-learning">
 
       <div class="section-title">
@@ -297,7 +236,6 @@ function sendMessage(){
     </section>
 
     <!-- APPLICATIONS -->
-
     <section id="applications">
 
       <div class="section-title">
@@ -360,7 +298,6 @@ function sendMessage(){
     </section>
 
     <!-- GALLERY -->
-
     <section id="gallery">
 
       <div class="section-title">
@@ -381,52 +318,38 @@ function sendMessage(){
       </div>
 
     </section>
+
+    <!-- QUIZ -->
     <section id="quiz">
 
-  <div class="section-title">
-    <h2>AI Quiz</h2>
-    <div class="line"></div>
-  </div>
+      <div class="section-title">
+        <h2>AI Quiz</h2>
+        <div class="line"></div>
+      </div>
 
-  <div class="quiz-box">
+      <div class="quiz-box">
 
-    <h3>What does AI stand for?</h3>
+        <h3>What does AI stand for?</h3>
 
-    <button class="quiz-option" onclick="checkAnswer(this, true)">
-      Artificial Intelligence
-    </button>
+        <button class="quiz-option" onclick="checkAnswer(this, true)">
+          Artificial Intelligence
+        </button>
 
-    <button class="quiz-option" onclick="checkAnswer(this, false)">
-      Automated Internet
-    </button>
+        <button class="quiz-option" onclick="checkAnswer(this, false)">
+          Automated Internet
+        </button>
 
-    <button class="quiz-option" onclick="checkAnswer(this, false)">
-      Advanced Interface
-    </button>
+        <button class="quiz-option" onclick="checkAnswer(this, false)">
+          Advanced Interface
+        </button>
 
-    <p id="quiz-result"></p>
+        <p id="quiz-result"></p>
 
-  </div>
+      </div>
 
-</section>
-<script>
-  function checkAnswer(button, correct){
-
-  const result = document.getElementById('quiz-result');
-
-  if(correct){
-    result.innerHTML = '✅ Correct Answer!';
-    result.style.color = 'green';
-  }else{
-    result.innerHTML = '❌ Wrong Answer!';
-    result.style.color = 'red';
-  }
-
-}
-</script>
+    </section>
 
     <!-- TIMELINE -->
-
     <section id="timeline">
 
       <div class="section-title">
@@ -481,6 +404,55 @@ function sendMessage(){
     </section>
 
   </main>
+
+  <!-- ALL SCRIPTS AT THE BOTTOM -->
+  <script>
+    function toggleChat() {
+      const chatBox = document.getElementById('chat-box');
+      if (chatBox.style.display === 'block') {
+        chatBox.style.display = 'none';
+      } else {
+        chatBox.style.display = 'block';
+      }
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('user-input');
+      const messages = document.getElementById('chat-messages');
+      const userText = input.value;
+
+      if (userText.trim() === '') return;
+
+      messages.innerHTML += `<p><strong>You:</strong> ${userText}</p>`;
+
+      let botReply = 'I am still learning about AI.';
+
+      if (userText.toLowerCase().includes('machine learning')) {
+        botReply = 'Machine Learning allows systems to learn from data.';
+      }
+      if (userText.toLowerCase().includes('deep learning')) {
+        botReply = 'Deep Learning uses neural networks with many layers.';
+      }
+      if (userText.toLowerCase().includes('ai')) {
+        botReply = 'Artificial Intelligence simulates human intelligence.';
+      }
+
+      messages.innerHTML += `<p><strong>Bot:</strong> ${botReply}</p>`;
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function checkAnswer(button, correct) {
+      const result = document.getElementById('quiz-result');
+      if (correct) {
+        result.innerHTML = '✅ Correct Answer!';
+        result.style.color = 'green';
+      } else {
+        result.innerHTML = '❌ Wrong Answer!';
+        result.style.color = 'red';
+      }
+    }
+  </script>
 
 </body>
 </html>
