@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Encyclopedia</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+   ALL CSS HERE
+     
+  </style>
+</head>
+<div class="chatbot">
+
+  <button class="chatbot-btn" onclick="toggleChat()">
+    🤖
+  </button>
+
+  <div class="chat-box" id="chat-box">
+
+    <h3>AI Assistant</h3>
+
+    <div id="chat-messages">
+      <p><strong>Bot:</strong> Ask me about AI!</p>
+    </div>
+
+    <input
+      type="text"
+      id="user-input"
+      placeholder="Ask something..."
+    >
+
+    <button onclick="sendMessage()">
+      Send
+    </button>
+
+  </div>
+
+</div>
+<script>
+  function toggleChat(){
+
+  const chatBox = document.getElementById('chat-box');
+
+  if(chatBox.style.display === 'block'){
+    chatBox.style.display = 'none';
+  }else{
+    chatBox.style.display = 'block';
+  }
+
+}
+
+function sendMessage(){
+
+  const input = document.getElementById('user-input');
+  const messages = document.getElementById('chat-messages');
+
+  const userText = input.value;
+
+  if(userText.trim() === '') return;
+
+  messages.innerHTML += `
+    <p><strong>You:</strong> ${userText}</p>
+  `;
+
+  let botReply = 'I am still learning about AI.';
+
+  if(userText.toLowerCase().includes('machine learning')){
+    botReply = 'Machine Learning allows systems to learn from data.';
+  }
+
+  if(userText.toLowerCase().includes('deep learning')){
+    botReply = 'Deep Learning uses neural networks with many layers.';
+  }
+
+  if(userText.toLowerCase().includes('ai')){
+    botReply = 'Artificial Intelligence simulates human intelligence.';
+  }
+
+  messages.innerHTML += `
+    <p><strong>Bot:</strong> ${botReply}</p>
+  `;
+
+  input.value = '';
+
+  messages.scrollTop = messages.scrollHeight;
+
+}
+</script>
+<body>
+
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <i class="fa-solid fa-brain"></i>
+      AI Encyclopedia
+    </div>
+
+    <h4>CONTENTS</h4>
+
+    <a href="#overview">
+      <i class="fa-solid fa-book-open"></i>
+      Overview
+    </a>
+
+    <a href="#machine-learning">
+      <i class="fa-solid fa-microchip"></i>
+      Machine Learning
+    </a>
+
+    <a href="#deep-learning">
+      <i class="fa-solid fa-network-wired"></i>
+      Deep Learning
+    </a>
+
+    <a href="#applications">
+      <i class="fa-solid fa-lightbulb"></i>
+      Applications
+    </a>
+
+    <a href="#gallery">
+      <i class="fa-solid fa-image"></i>
+      Image Gallery
+    </a>
+
+    <a href="#timeline">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      Timeline
+    </a>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="main">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <i class="fa-solid fa-brain"></i>
+
+        <h1>Artificial Intelligence</h1>
+
+        <p>
+          Exploring intelligent systems, machine learning,
+          neural networks, deep learning, and real-world AI applications.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary">Start Exploring</button>
+          <button class="btn btn-secondary">View Timeline</button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- OVERVIEW -->
+
+    <section id="overview">
+
+      <div class="section-title">
+        <h2>Overview</h2>
+        <div class="line"></div>
+      </div>
+
+      <p class="section-text">
+        Artificial Intelligence (AI) refers to computer systems capable
+        of performing tasks that typically require human intelligence,
+        including reasoning, learning, decision-making, and language understanding.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+          <i class="fa-solid fa-bolt"></i>
+          <h3>Speed</h3>
+          <p>
+            AI systems process vast amounts of information
+            significantly faster than humans.
+          </p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-bullseye"></i>
+          <h3>Accuracy</h3>
+          <p>
+            Modern AI achieves high accuracy levels in
+            image recognition, prediction, and analytics.
+          </p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-users"></i>
+          <h3>Scalability</h3>
+          <p>
+            AI solutions can be deployed globally with
+            consistent performance and reliability.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MACHINE LEARNING -->
+
+    <section id="machine-learning">
+
+      <div class="section-title">
+        <h2>Machine Learning</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Supervised Learning</h3>
+          <p>
+            Learns from labeled training data to make
+            predictions and classifications.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Unsupervised Learning</h3>
+          <p>
+            Identifies hidden patterns and structures
+            from unlabeled datasets.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Reinforcement Learning</h3>
+          <p>
+            Learns by receiving rewards or penalties
+            based on actions.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DEEP LEARNING -->
+
+    <section id="deep-learning">
+
+      <div class="section-title">
+        <h2>Deep Learning</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>CNN</h3>
+          <p>Convolutional Neural Networks</p>
+          <span class="small">Best for Images</span>
+        </div>
+
+        <div class="card">
+          <h3>RNN</h3>
+          <p>Recurrent Neural Networks</p>
+          <span class="small">Best for Sequences</span>
+        </div>
+
+        <div class="card">
+          <h3>GAN</h3>
+          <p>Generative Adversarial Networks</p>
+          <span class="small">Best for Generation</span>
+        </div>
+
+        <div class="card">
+          <h3>Transformer</h3>
+          <p>Transformer Models</p>
+          <span class="small">Best for Language</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- APPLICATIONS -->
+
+    <section id="applications">
+
+      <div class="section-title">
+        <h2>Applications</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <i class="fa-solid fa-robot"></i>
+          <h3>Natural Language Processing</h3>
+          <p>
+            Translation systems, chatbots, and sentiment analysis.
+          </p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-image"></i>
+          <h3>Computer Vision</h3>
+          <p>
+            Facial recognition, medical imaging, and self-driving cars.
+          </p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-microchip"></i>
+          <h3>Healthcare</h3>
+          <p>
+            AI-powered diagnostics and medical research systems.
+          </p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-bullseye"></i>
+          <h3>Finance</h3>
+          <p>
+            Fraud detection, predictive analysis, and trading algorithms.
+          </p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-bolt"></i>
+          <h3>Manufacturing</h3>
+          <p>
+            Automation, robotics, and predictive maintenance systems.
+          </p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-users"></i>
+          <h3>Entertainment</h3>
+          <p>
+            Recommendation engines, gaming AI, and creative tools.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- GALLERY -->
+
+    <section id="gallery">
+
+      <div class="section-title">
+        <h2>Image Gallery</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop" alt="AI">
+
+        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200&auto=format&fit=crop" alt="AI">
+
+        <img src="https://images.unsplash.com/photo-1674027444485-cec3da58eef4?q=80&w=1200&auto=format&fit=crop" alt="AI">
+
+        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1200&auto=format&fit=crop" alt="AI">
+
+      </div>
+
+    </section>
+    <section id="quiz">
+
+  <div class="section-title">
+    <h2>AI Quiz</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="quiz-box">
+
+    <h3>What does AI stand for?</h3>
+
+    <button class="quiz-option" onclick="checkAnswer(this, true)">
+      Artificial Intelligence
+    </button>
+
+    <button class="quiz-option" onclick="checkAnswer(this, false)">
+      Automated Internet
+    </button>
+
+    <button class="quiz-option" onclick="checkAnswer(this, false)">
+      Advanced Interface
+    </button>
+
+    <p id="quiz-result"></p>
+
+  </div>
+
+</section>
+<script>
+  function checkAnswer(button, correct){
+
+  const result = document.getElementById('quiz-result');
+
+  if(correct){
+    result.innerHTML = '✅ Correct Answer!';
+    result.style.color = 'green';
+  }else{
+    result.innerHTML = '❌ Wrong Answer!';
+    result.style.color = 'red';
+  }
+
+}
+</script>
+
+    <!-- TIMELINE -->
+
+    <section id="timeline">
+
+      <div class="section-title">
+        <h2>Timeline of AI Development</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-year">1950</div>
+            <h3>Turing Test</h3>
+            <p>
+              Alan Turing proposes the Turing Test for machine intelligence.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-year">1956</div>
+            <h3>Birth of AI</h3>
+            <p>
+              The Dartmouth Conference officially introduces the term AI.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-year">1966</div>
+            <h3>ELIZA</h3>
+            <p>
+              One of the first AI chatbots is developed.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-year">2017</div>
+            <h3>Transformers</h3>
+            <p>
+              Transformer architecture revolutionizes natural language processing.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
